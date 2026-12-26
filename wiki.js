@@ -61,6 +61,11 @@ function highlight(text, query) {
     .map((part, i) => (i % 2 ? el("mark", { textContent: part }) : part));
 }
 
+/* The API returns HTML entities (&quot;, &#039;); turn them into plain text. */
+function decode(text = "") {
+  return new DOMParser().parseFromString(text, "text/html").body.textContent;
+}
+
 function safeUrl(link) {
   try {
     const url = new URL(link);
@@ -81,9 +86,13 @@ function renderRecent() {
   }));
 }
 
-function card({ title, link, description }, query, index) {
-  const url = safeUrl(link);
+function card(result, query, index) {
+  const url = safeUrl(result.link);
   if (!url) return null;
+  const title = decode(result.title);
+  let description = decode(result.description).trim();
+  // Snippets are cut off mid-sentence, so mark the cut.
+  if (description && !/[.!?…]$/.test(description)) description += "…";
 
   const copyLabel = el("span", { textContent: "Copy link" });
   const copy = el("button", { type: "button", className: "copy-btn" },
