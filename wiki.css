@@ -111,16 +111,7 @@ svg {
 }
 
 .brand { display: inline-flex; align-items: center; gap: .6rem; text-decoration: none; }
-.brand-mark {
-  display: grid;
-  place-items: center;
-  width: 34px;
-  height: 34px;
-  border-radius: 10px;
-  background: var(--accent);
-  color: var(--accent-ink);
-  font: 500 1.25rem/1 var(--serif);
-}
+.brand-mark { width: 36px; height: 36px; border-radius: 10px; box-shadow: var(--shadow); }
 .brand-name { font: 500 1.4rem/1 var(--serif); letter-spacing: -.01em; }
 
 .icon-btn {
