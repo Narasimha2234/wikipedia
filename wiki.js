@@ -1,6 +1,6 @@
 const API_URL = "https://apis.ccbp.in/wiki-search?search=";
-const RECENT_KEY = "folio:recent";
-const THEME_KEY = "folio:theme";
+const RECENT_KEY = "lorevia:recent";
+const THEME_KEY = "lorevia:theme";
 const TOPICS = [
   ["Black holes", "Where gravity wins"],
   ["Ancient Rome", "Republic to empire"],
@@ -219,7 +219,7 @@ async function search(rawQuery, { push = true } = {}) {
   input.value = query;
   input.blur();
   document.body.classList.remove("is-home");
-  document.title = `${query} · Folio`;
+  document.title = `${query} · Lorevia`;
   const address = `?q=${encodeURIComponent(query)}`;
   if (push && location.search !== address) history.pushState(null, "", address);
 
@@ -266,7 +266,7 @@ function showHome({ push = true } = {}) {
   clearReader();
   resultsEl.replaceChildren();
   document.body.classList.add("is-home");
-  document.title = "Folio · Explore any topic";
+  document.title = "Lorevia · Explore any topic";
   if (push && location.search) history.pushState(null, "", location.pathname);
   renderRecent();
 }
