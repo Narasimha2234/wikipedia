@@ -2,491 +2,80 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Wikipedia Search</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <style>
-      /* Modern CSS Reset and Base Styles */
-      * {
-        margin: 0;
-        padding: 0;
-        box-sizing: border-box;
-      }
-
-      body {
-        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-        line-height: 1.6;
-        color: #333;
-        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-        min-height: 100vh;
-      }
-
-      /* Container */
-      .container {
-        max-width: 1200px;
-        margin: 0 auto;
-        padding: 0 20px;
-      }
-
-      /* App Container */
-      .app-container {
-        min-height: 100vh;
-        display: flex;
-        flex-direction: column;
-      }
-
-      /* Header */
-      .header {
-        background: rgba(255, 255, 255, 0.95);
-        backdrop-filter: blur(10px);
-        border-bottom: 1px solid rgba(255, 255, 255, 0.2);
-        padding: 2rem 0;
-        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
-      }
-
-      .header-content {
-        text-align: center;
-      }
-
-      .logo-section {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        gap: 1rem;
-        margin-bottom: 0.5rem;
-      }
-
-      .logo-icon {
-        font-size: 2.5rem;
-        color: #667eea;
-        animation: pulse 2s infinite;
-      }
-
-      .app-title {
-        font-size: 2.5rem;
-        font-weight: 700;
-        background: linear-gradient(135deg, #667eea, #764ba2);
-        -webkit-background-clip: text;
-        -webkit-text-fill-color: transparent;
-        background-clip: text;
-      }
-
-      .app-subtitle {
-        font-size: 1.1rem;
-        color: #666;
-        font-weight: 300;
-      }
-
-      /* Main Content */
-      .main-content {
-        flex: 1;
-        padding: 3rem 0;
-      }
-
-      /* Search Section */
-      .search-section {
-        margin-bottom: 3rem;
-      }
-
-      .search-container {
-        max-width: 600px;
-        margin: 0 auto;
-        text-align: center;
-      }
-
-      .search-box {
-        position: relative;
-        display: flex;
-        align-items: center;
-        background: rgba(255, 255, 255, 0.95);
-        border-radius: 50px;
-        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
-        overflow: hidden;
-        transition: all 0.3s ease;
-      }
-
-      .search-box:focus-within {
-        transform: translateY(-2px);
-        box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
-      }
-
-      .search-icon {
-        position: absolute;
-        left: 20px;
-        color: #667eea;
-        font-size: 1.2rem;
-        z-index: 2;
-      }
-
-      .search-input {
-        flex: 1;
-        padding: 20px 60px 20px 50px;
-        border: none;
-        outline: none;
-        font-size: 1.1rem;
-        background: transparent;
-        color: #333;
-      }
-
-      .search-input::placeholder {
-        color: #999;
-        font-weight: 300;
-      }
-
-      .search-btn {
-        position: absolute;
-        right: 5px;
-        background: linear-gradient(135deg, #667eea, #764ba2);
-        border: none;
-        border-radius: 50%;
-        width: 50px;
-        height: 50px;
-        color: white;
-        cursor: pointer;
-        transition: all 0.3s ease;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        z-index: 3;
-      }
-
-      .search-btn:hover {
-        transform: scale(1.1);
-        box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
-      }
-
-      .search-hint {
-        margin-top: 1rem;
-        color: rgba(255, 255, 255, 0.8);
-        font-size: 0.9rem;
-        font-weight: 300;
-      }
-
-      /* Loading Section */
-      .loading-section {
-        text-align: center;
-        padding: 2rem 0;
-      }
-
-      .loading-container {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        gap: 1rem;
-      }
-
-      .loading-spinner {
-        width: 50px;
-        height: 50px;
-        border: 4px solid rgba(255, 255, 255, 0.3);
-        border-top: 4px solid #667eea;
-        border-radius: 50%;
-        animation: spin 1s linear infinite;
-      }
-
-      .loading-text {
-        color: rgba(255, 255, 255, 0.9);
-        font-size: 1.1rem;
-        font-weight: 500;
-      }
-
-      /* Results Section */
-      .results-section {
-        max-width: 800px;
-        margin: 0 auto;
-        background: rgba(255, 255, 255, 0.1);
-        backdrop-filter: blur(15px);
-        border-radius: 20px;
-        padding: 2rem;
-        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
-        border: 1px solid rgba(255, 255, 255, 0.2);
-      }
-
-      .welcome-message {
-        text-align: center;
-        color: #fff;
-        padding: 2rem 0;
-      }
-
-      .welcome-icon {
-        font-size: 4rem;
-        color: rgba(255, 255, 255, 0.9);
-        margin-bottom: 1rem;
-        animation: float 3s ease-in-out infinite;
-      }
-
-      .welcome-message h2 {
-        font-size: 2rem;
-        margin-bottom: 1rem;
-        font-weight: 600;
-        text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-      }
-
-      .welcome-message p {
-        font-size: 1.1rem;
-        font-weight: 300;
-        max-width: 500px;
-        margin: 0 auto;
-        text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
-      }
-
-      /* Search Results */
-      .result-item {
-        background: rgba(255, 255, 255, 0.95);
-        border-radius: 15px;
-        padding: 1.5rem;
-        margin-bottom: 1.5rem;
-        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
-        transition: all 0.3s ease;
-        border-left: 4px solid #667eea;
-      }
-
-      .result-item:hover {
-        transform: translateY(-3px);
-        box-shadow: 0 12px 35px rgba(0, 0, 0, 0.15);
-      }
-
-      .result-title {
-        font-size: 1.3rem;
-        font-weight: 600;
-        color: #333;
-        margin-bottom: 0.5rem;
-        line-height: 1.3;
-      }
-
-      .result-title a {
-        color: #667eea;
-        text-decoration: none;
-        transition: color 0.3s ease;
-      }
-
-      .result-title a:hover {
-        color: #764ba2;
-      }
-
-      .link-description {
-        color: #666;
-        font-size: 0.95rem;
-        line-height: 1.5;
-        margin-bottom: 0.5rem;
-      }
-
-      .result-url {
-        color: #28a745;
-        font-size: 0.85rem;
-        text-decoration: none;
-        font-weight: 500;
-      }
-
-      .result-url:hover {
-        text-decoration: underline;
-      }
-
-      /* Footer */
-      .footer {
-        background: rgba(0, 0, 0, 0.3);
-        backdrop-filter: blur(15px);
-        padding: 1.5rem 0;
-        text-align: center;
-        margin-top: auto;
-        border-top: 1px solid rgba(255, 255, 255, 0.1);
-      }
-
-      .footer p {
-        color: rgba(255, 255, 255, 0.9);
-        font-size: 0.9rem;
-        font-weight: 400;
-        text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
-      }
-
-      /* Utility Classes */
-      .d-none {
-        display: none !important;
-      }
-
-      /* Animations */
-      @keyframes pulse {
-        0%, 100% {
-          transform: scale(1);
-        }
-        50% {
-          transform: scale(1.05);
-        }
-      }
-
-      @keyframes spin {
-        0% {
-          transform: rotate(0deg);
-        }
-        100% {
-          transform: rotate(360deg);
-        }
-      }
-
-      @keyframes float {
-        0%, 100% {
-          transform: translateY(0px);
-        }
-        50% {
-          transform: translateY(-10px);
-        }
-      }
-
-      /* Responsive Design */
-      @media (max-width: 768px) {
-        .app-title {
-          font-size: 2rem;
-        }
-        
-        .logo-icon {
-          font-size: 2rem;
-        }
-        
-        .search-input {
-          font-size: 1rem;
-          padding: 18px 60px 18px 50px;
-        }
-        
-        .search-btn {
-          width: 45px;
-          height: 45px;
-          right: 3px;
-        }
-        
-        .welcome-message h2 {
-          font-size: 1.5rem;
-        }
-        
-        .result-item {
-          padding: 1.2rem;
-        }
-        
-        .result-title {
-          font-size: 1.1rem;
-        }
-        
-        .results-section {
-          padding: 1.5rem;
-          margin: 0 10px;
-        }
-      }
-
-      @media (max-width: 480px) {
-        .container {
-          padding: 0 15px;
-        }
-        
-        .header {
-          padding: 1.5rem 0;
-        }
-        
-        .main-content {
-          padding: 2rem 0;
-        }
-        
-        .search-box {
-          border-radius: 25px;
-        }
-        
-        .search-input {
-          padding: 15px 55px 15px 45px;
-          font-size: 0.95rem;
-        }
-        
-        .search-icon {
-          left: 15px;
-          font-size: 1rem;
-        }
-        
-        .search-btn {
-          width: 40px;
-          height: 40px;
-          right: 2px;
-          font-size: 0.9rem;
-        }
-        
-        .results-section {
-          padding: 1rem;
-          margin: 0 5px;
-          border-radius: 15px;
-        }
-        
-        .welcome-message {
-          padding: 1.5rem 0;
-        }
-        
-        .welcome-icon {
-          font-size: 3rem;
-        }
-        
-        .welcome-message h2 {
-          font-size: 1.3rem;
-        }
-        
-        .welcome-message p {
-          font-size: 1rem;
-        }
-      }
-    </style>
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="color-scheme" content="light dark">
+    <meta name="description" content="Search Wikipedia in a calm, fast, readable interface.">
+    <title>Folio · Wikipedia Search</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232b4acb'/%3E%3Cpath d='M11 8h11v3.4h-7v3.4h6v3.4h-6V24h-4z' fill='white'/%3E%3C/svg%3E">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap">
+    <link rel="stylesheet" href="./wiki.css">
+    <script>
+      // Apply the saved theme before first paint to avoid a flash.
+      try {
+        const saved = localStorage.getItem("folio:theme");
+        if (saved) document.documentElement.dataset.theme = saved;
+      } catch (e) {}
+    </script>
   </head>
-  <body>
-    <div class="app-container">
-      <header class="header">
-        <div class="container">
-          <div class="header-content">
-            <div class="logo-section">
-              <i class="fas fa-book-open logo-icon"></i>
-              <h1 class="app-title">Wikipedia Search</h1>
-            </div>
-            <p class="app-subtitle">Discover knowledge instantly</p>
-          </div>
-        </div>
-      </header>
+  <body class="is-home">
+    <a class="skip-link" href="#main">Skip to content</a>
 
-      <main class="main-content">
-        <div class="container">
-          <div class="search-section">
-            <div class="search-container">
-              <div class="search-box">
-                <i class="fas fa-search search-icon"></i>
-                <input 
-                  type="search" 
-                  class="search-input" 
-                  id="searchInput" 
-                  placeholder="Search Wikipedia articles..."
-                  autocomplete="off"
-                />
-                <button class="search-btn" id="searchBtn">
-                  <i class="fas fa-arrow-right"></i>
-                </button>
-              </div>
-              <p class="search-hint">Press Enter to search or click the arrow</p>
-            </div>
-          </div>
+    <header class="topbar">
+      <a class="brand" href="./" id="homeLink">
+        <span class="brand-mark" aria-hidden="true">F</span>
+        <span class="brand-name">Folio</span>
+      </a>
+      <button class="icon-btn" id="themeBtn" type="button" aria-label="Switch colour theme">
+        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5 19 19M19 5l-1.5 1.5M6.5 17.5 5 19"/></svg>
+      </button>
+    </header>
 
-          <div class="loading-section d-none" id="spinner">
-            <div class="loading-container">
-              <div class="loading-spinner"></div>
-              <p class="loading-text">Searching Wikipedia...</p>
-            </div>
-          </div>
+    <main id="main">
+      <section class="hero">
+        <h1>What would you like<br> to <em>understand</em> today?</h1>
+        <p>Search Wikipedia and read the essentials at a glance.</p>
+      </section>
 
-          <div class="results-section" id="searchResults">
-            <div class="welcome-message">
-              <i class="fas fa-lightbulb welcome-icon"></i>
-              <h2>Ready to explore?</h2>
-              <p>Start typing to search Wikipedia articles and discover new knowledge.</p>
-            </div>
-          </div>
-        </div>
-      </main>
+      <div class="search-dock">
+        <form class="search" id="searchForm" role="search" action="./">
+          <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <label class="visually-hidden" for="searchInput">Search Wikipedia</label>
+          <input id="searchInput" name="q" type="search" placeholder="Search any topic" autocomplete="off" enterkeyhint="search" maxlength="200">
+          <kbd class="search-key" aria-hidden="true">/</kbd>
+          <button type="submit" class="search-btn" aria-label="Search">
+            <span>Search</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </button>
+        </form>
+      </div>
 
-      <footer class="footer">
-        <div class="container">
-          <p>&copy; 2024 Wikipedia Search. Powered by Wikipedia API.</p>
-        </div>
-      </footer>
-    </div>
+      <section class="discover" aria-label="Suggested topics">
+        <h2 class="eyebrow">Start somewhere</h2>
+        <ul class="topics" id="topics"></ul>
+      </section>
+
+      <div class="workspace">
+        <aside class="recent" id="recent" aria-labelledby="recentTitle" hidden>
+          <div class="recent-head">
+            <h2 class="eyebrow" id="recentTitle">Recent</h2>
+            <button type="button" class="link-btn" id="clearRecent">Clear</button>
+          </div>
+          <ul id="recentList"></ul>
+        </aside>
+
+        <section class="results" aria-label="Search results">
+          <p class="status" id="status" role="status" aria-live="polite"></p>
+          <div id="searchResults"></div>
+        </section>
+      </div>
+    </main>
+
+    <footer class="footer">
+      Content from <a href="https://www.wikipedia.org" target="_blank" rel="noopener noreferrer">Wikipedia</a>, available under CC BY-SA.
+    </footer>
 
     <script src="./wiki.js"></script>
   </body>
