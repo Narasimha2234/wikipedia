@@ -4,8 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <meta name="color-scheme" content="light dark">
-    <meta name="description" content="Search Wikipedia in a calm, fast, readable interface.">
-    <title>Folio · Wikipedia Search</title>
+    <meta name="description" content="Explore any topic through calm, readable answer cards.">
+    <title>Folio · Explore any topic</title>
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232b4acb'/%3E%3Cpath d='M11 8h11v3.4h-7v3.4h6v3.4h-6V24h-4z' fill='white'/%3E%3C/svg%3E">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -36,13 +36,13 @@
     <main id="main">
       <section class="hero">
         <h1>What would you like<br> to <em>understand</em> today?</h1>
-        <p>Search Wikipedia and read the essentials at a glance.</p>
+        <p>Ask about anything. Get a clear, readable answer card in seconds.</p>
       </section>
 
       <div class="search-dock">
         <form class="search" id="searchForm" role="search" action="./">
           <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-          <label class="visually-hidden" for="searchInput">Search Wikipedia</label>
+          <label class="visually-hidden" for="searchInput">Search any topic</label>
           <input id="searchInput" name="q" type="search" placeholder="Search any topic" autocomplete="off" enterkeyhint="search" maxlength="200">
           <kbd class="search-key" aria-hidden="true">/</kbd>
           <button type="submit" class="search-btn" aria-label="Search">
@@ -70,6 +70,8 @@
           <p class="status" id="status" role="status" aria-live="polite"></p>
           <div id="searchResults"></div>
         </section>
+
+        <dialog class="reader" id="reader" aria-labelledby="readerTitle"></dialog>
       </div>
     </main>
 
