@@ -271,6 +271,74 @@ function showHome({ push = true } = {}) {
   renderRecent();
 }
 
+/* ---------- Theme: the new one spreads over the old like liquid ink ---------- */
+let themeTransition = null;
+
+/* Clip-path keyframes for a blob that grows from (x, y), tendrils first. */
+function inkFrames(x, y) {
+  const reach = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+  const points = 240;
+  const frames = 18;
+  const tendrils = Array.from({ length: 20 }, (_, i) => ({
+    angle: ((i + Math.random() * 0.7) / 20) * Math.PI * 2,
+    width: 0.055 + Math.random() * 0.07,
+    length: 0.1 + Math.random() * 0.26,
+  }));
+  const phase = Math.random() * Math.PI * 2;
+
+  // How far the tendrils stick out, per direction.
+  const spikes = Array.from({ length: points }, (_, i) => {
+    const angle = (i / points) * Math.PI * 2;
+    return tendrils.reduce((sum, t) => {
+      const gap = Math.atan2(Math.sin(angle - t.angle), Math.cos(angle - t.angle));
+      return Math.max(sum, t.length * Math.exp(-((gap / t.width) ** 2)));
+    }, 0);
+  });
+
+  return Array.from({ length: frames + 1 }, (_, f) => {
+    const time = f / frames;
+    const grow = time < 0.5 ? 4 * time ** 3 : 1 - (-2 * time + 2) ** 3 / 2; // ease in-out
+    const stretch = Math.sin(Math.PI * Math.min(1, grow * 1.15)); // 0 → 1 → 0
+    const shape = spikes.map((spike, i) => {
+      const angle = (i / points) * Math.PI * 2;
+      const ripple = 0.05 * Math.sin(angle * 7 + phase + time * 5) + 0.03 * Math.sin(angle * 13 - time * 7);
+      const radius = f === 0 ? 0 : reach * Math.max(0, grow * 1.02 + (spike + ripple) * Math.max(0, stretch));
+      return `${(x + radius * Math.cos(angle)).toFixed(1)}px ${(y + radius * Math.sin(angle)).toFixed(1)}px`;
+    });
+    return `polygon(${shape.join(",")})`;
+  });
+}
+
+function toggleTheme() {
+  const root = document.documentElement;
+  const isDark = root.dataset.theme
+    ? root.dataset.theme === "dark"
+    : matchMedia("(prefers-color-scheme: dark)").matches;
+  const next = isDark ? "light" : "dark";
+  const apply = () => {
+    root.dataset.theme = next;
+    store(THEME_KEY, next);
+  };
+
+  // Older browsers and reduced-motion users get an instant switch.
+  if (!document.startViewTransition || matchMedia("(prefers-reduced-motion: reduce)").matches) return apply();
+  if (themeTransition) return; // let the running spread finish
+
+  const box = $("themeBtn").getBoundingClientRect();
+  const clipPath = inkFrames(box.left + box.width / 2, box.top + box.height / 2);
+  root.classList.add("theme-switching");
+  const transition = (themeTransition = document.startViewTransition(apply));
+  transition.ready
+    .then(() => {
+      root.animate({ clipPath }, { duration: 1000, easing: "linear", fill: "both", pseudoElement: "::view-transition-new(root)" });
+    })
+    .catch(() => {}); // skipped transition: the theme is already applied
+  transition.finished.finally(() => {
+    root.classList.remove("theme-switching");
+    themeTransition = null;
+  });
+}
+
 /* ---------- Events ---------- */
 form.addEventListener("submit", (event) => {
   event.preventDefault();
@@ -291,14 +359,7 @@ $("clearRecent").addEventListener("click", () => {
   renderRecent();
 });
 
-$("themeBtn").addEventListener("click", () => {
-  const root = document.documentElement;
-  const isDark = root.dataset.theme
-    ? root.dataset.theme === "dark"
-    : matchMedia("(prefers-color-scheme: dark)").matches;
-  root.dataset.theme = isDark ? "light" : "dark";
-  store(THEME_KEY, root.dataset.theme);
-});
+$("themeBtn").addEventListener("click", toggleTheme);
 
 document.addEventListener("keydown", (event) => {
   if (event.key === "/" && document.activeElement !== input && !event.ctrlKey && !event.metaKey) {
